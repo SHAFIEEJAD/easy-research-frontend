@@ -1,0 +1,139 @@
+<template>
+
+  <div id="nav">
+    <v-app-bar app :color="bg" :class="navbarShadow" fixed>
+
+      <v-toolbar-items class="hidden-xs-only">
+        <v-btn text to="/">
+          <v-icon small left>fa-home</v-icon>
+          {{ $t('navHome') }}
+        </v-btn>
+        <v-btn text to="about">
+          <v-icon small left>fa-home</v-icon>
+          {{ $t('navAbout') }}
+
+        </v-btn>
+        <v-btn text>
+          <v-icon small left>fa-home</v-icon>
+          {{ $t('navMission') }}
+
+        </v-btn>
+        <v-btn text>
+          <v-icon small left>fa-home</v-icon>
+          <v-menu
+              transition="slide-x-transition"
+              bottom
+              right
+          >
+            <template v-slot:activator="{ on, attrs }">
+              <v-btn
+                  text
+                  depressed
+                  v-bind="attrs"
+                  v-on="on"
+              >
+                Language
+              </v-btn>
+            </template>
+
+            <v-list>
+              <v-list-item>
+                <v-list-item-title>English</v-list-item-title>
+              </v-list-item>
+              <v-list-item>
+                <v-list-item-title>Arabic</v-list-item-title>
+              </v-list-item>
+            </v-list>
+          </v-menu>
+
+        </v-btn>
+        <v-btn text>
+          <v-icon small left>fa-home</v-icon>
+          Undefined
+        </v-btn>
+      </v-toolbar-items>
+
+      <span class="hidden-sm-and-up">
+        <v-btn @click.stop="drawer = !drawer">
+          Menu
+        </v-btn>
+      </span>
+
+      <v-spacer></v-spacer>
+
+
+      <v-toolbar-title>
+        <v-img
+            class="mx-3 "
+            max-height="90%"
+            max-width="65%"
+            :src="logo">
+
+        </v-img>
+      </v-toolbar-title>
+
+    </v-app-bar>
+
+    <v-navigation-drawer
+    v-model="drawer"
+    absolute
+    temporary
+    left
+    >
+
+    </v-navigation-drawer>
+
+  </div>
+
+</template>
+
+<script>
+export default {
+  name: "AppHeader",
+  data: function () {
+    return {
+      drawer:false,
+      bg:'transparent',
+      navbarShadow:'no-shadow',
+      logo: require('@/assets/logo-white.svg'),
+
+    }
+  },
+  mounted() {
+    window.onscroll = () => {
+      this.changeColor();
+    };
+  },
+  methods: {
+    changeColor() {
+      if (
+          document.body.scrollTop > 100 ||
+          document.documentElement.scrollTop > 100
+      ) {
+        //change the required logo image
+        this.navbarShadow = "";
+        this.bg = 'white';
+        this.logo = require('@/assets/logo.svg');
+
+      } else {
+        this.logo = require('@/assets/logo-white.svg');
+        this.navbarShadow = "no-shadow"
+        this.bg = 'transparent';
+      }
+    },
+  }
+  
+}
+</script>
+
+<style scoped lang="scss">
+
+.no-shadow{
+  box-shadow: 0 0 0 0 , 0 0 0 0 , 0 0 0 0 !important;
+}
+.invert-img {
+  -webkit-filter: invert(1);
+  filter: invert(1);
+}
+
+</style>
