@@ -2,6 +2,7 @@ import Vue from "vue";
 import VueRouter from "vue-router";
 import Home from "../views/Home.vue";
 import ArticleSearchResult from "../views/ArticleSearchResult";
+import ArticleDetails from "../views/ArticleDetails";
 
 Vue.use(VueRouter);
 
@@ -15,6 +16,11 @@ const routes = [
     path: "/article/search/:query",
     name: "ArticleSearchResult",
     component: ArticleSearchResult,
+  },
+  {
+    path: "/article/:id",
+    name: "ArticleDetails",
+    component: ArticleDetails,
   },
   {
     path: "/about",
