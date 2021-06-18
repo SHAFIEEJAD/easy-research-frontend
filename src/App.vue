@@ -1,5 +1,5 @@
 <template>
-  <v-app>
+  <v-app class="fonty">
 
     <AppHeader></AppHeader>
 
@@ -11,13 +11,8 @@
 </template>
 
 <style lang="scss">
-@font-face {
-  font-family: "Behiej";
-  src: local("Behiej"),
-  url(./assets/fonts/bahiej-janna-bold.ttf) format("truetype");
-}
 
-body{
+.fonty{
   font-family: 'Behiej', serif !important;
 }
 

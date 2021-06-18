@@ -1,13 +1,8 @@
-
 @font-face {
   font-family: "Behiej";
-  font-weight: 400;
-  font-style: normal;
-  font-display: auto;
-  unicode-range: U+000-5FF;
-  src: local("Behiej"), url("../assets/fonts/01.ttf") format("truetype");
-
+  src: local("Behiej"),
+  url(../assets/fonts/bahiej-janna-bold.ttf) format("truetype");
 }
 
-$body-font-family : "Behiej" !important;
-@import '~vuetify/src/styles/styles.sass';
+
+$body-font-family: 'Behiej', serif;
