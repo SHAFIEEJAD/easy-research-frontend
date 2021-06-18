@@ -4,6 +4,7 @@ import router from "./router";
 import store from "./store";
 import vuetify from './plugins/vuetify' // path to vuetify export
 import i18n from "./i18n";
+import "./assets/main.scss";
 
 // const lang = localStorage.getItem('lang') || 'en';
 
