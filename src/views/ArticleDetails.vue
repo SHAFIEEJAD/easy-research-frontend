@@ -19,8 +19,8 @@
       >
 
         <h1
-            class="display-1 mt-6 text-left">
-          The Article Title Is Located Completely Here...
+            class="display-1 mt-6 text-left " style="max-width: 85%;">
+          Sclerosing pneumocytoma in a 1-year-old girl presenting with massive hemoptysis: A case report
         </h1>
 
 
@@ -37,7 +37,7 @@
 
         <p
             class="text--primary pl-6 mt-1 mb-2 text-left">
-          Authors: Author Name - Author Name - Author Name
+          Authors: Ibrahiem Adham - Baraa Algurra - Abdulrahman Daboul
         </p>
 
 
@@ -54,7 +54,7 @@
 
         <p
             class="text--primary pl-6 mt-1 mb-2 text-left">
-          Journal: The Journal Name
+          Journal: Annals of medicine and surgery
         </p>
 
 
@@ -109,6 +109,7 @@
            align="start"
            class="pt-0 px-10 mt-16 transparent-body " >
 
+      <!-- Text Body Col -->
       <v-col
           class="pb-7 pt-0"
           cols="12"
@@ -123,9 +124,12 @@
           <v-card-text>
 
             <div class="" style="font-size: 1.7em; line-height: 2rem; font-weight: normal">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Elit ut aliquam purus sit amet luctus venenatis lectus magna. Nec ultrices dui sapien eget mi proin sed libero. Ut porttitor leo a diam. Mi eget mauris pharetra et ultrices neque ornare. Pellentesque massa placerat duis ultricies lacus. Elementum integer enim neque volutpat. Dictum varius duis at consectetur lorem donec massa. Ornare lectus sit amet est placerat in egestas erat. Est placerat in egestas erat imperdiet sed. Odio ut enim blandit volutpat maecenas volutpat. Sit amet commodo nulla facilisi nullam. Varius morbi enim nunc faucibus. Nunc mattis enim ut tellus elementum sagittis vitae et. Morbi tristique senectus et netus. Vitae auctor eu augue ut lectus arcu bibendum. Pulvinar neque laoreet suspendisse interdum consectetur libero id. Donec ac odio tempor orci dapibus. Mauris sit amet massa vitae.
+              Sclerosing <ToolTipWord src_word="Hi" dist_word="مرحبا" ></ToolTipWord> (SP) is a rare pulmonary benign neoplasm of undefined origin. It was named at first sclerosing hemangioma [1]. Although its name implicated a vascular neoplasm, further studies have reported that it is a tumor of pneumocytic origin with a dual population of surface cells resembling type II pneumocytes and round cells. These cells have considerable multiple differentiation potential, and slightly different histogenetic profiles. For this reason, it has been classified under the more convenient name pneumocytoma according to World Health Organization (WHO) classification of lung and pleural tumors [2].
+              SP appears morphologically as a small, round, or oval homogeneous nodule with smooth margins. On dynamic computed
+              <v-tooltip top><template v-slot:activator="{ on, attrs }"><span style="border-bottom: black dotted thin; line-height: 0.5em; color: darkmagenta;" v-bind="attrs" v-on="on">tomography</span></template><span dark>الأشعة المقطعية</span></v-tooltip>
+              scan (CT scan), this lesion shows strong and rapid enhancement caused primarily by hemangiomatous or papillary components [3]. Although it is generally considered to be a benign tumor, it represents a diagnostic challenge due to its controversial etiology and biologic behavior, as well as the diversity of pathohistological findings. In addition to its rare overall incidence, it's extremely rare to occur in the child population [4]. It predominantly occurs in middle-aged women [5]. Here, we report a case of sclerosing pneumocytoma in one-year old girl presented with massive hemoptysis. This work has been reported in line with the SCARE criteria [6].
 
-              Lorem ipsum dolor sit amet consectetur. Mauris ultrices eros in cursus turpis. Vitae purus faucibus ornare suspendisse sed nisi. Amet purus gravida quis blandit. Sagittis nisl rhoncus mattis rhoncus. Pulvinar sapien et ligula ullamcorper malesuada proin libero nunc consequat. Non odio euismod lacinia at quis risus sed vulputate odio. Condimentum lacinia quis vel eros donec ac odio tempor. Faucibus vitae aliquet nec ullamcorper. Faucibus scelerisque eleifend donec pretium vulputate sapien nec sagittis aliquam. Massa eget egestas purus viverra accumsan in nisl. Quam vulputate dignissim suspendisse in est ante in nibh. In arcu cursus euismod quis viverra nibh cras pulvinar mattis. Eget aliquet nibh praesent tristique magna sit. Dignissim diam quis enim lobortis scelerisque fermentum dui. Pellentesque habitant morbi tristique senectus et netus et. Quam id leo in vitae turpis massa sed.
+              Lorem  ipsum dolor sit amet consectetur. Mauris ultrices eros in cursus turpis. Vitae purus faucibus ornare suspendisse sed nisi. Amet purus gravida quis blandit. Sagittis nisl rhoncus mattis rhoncus. Pulvinar sapien et ligula ullamcorper malesuada proin libero nunc consequat. Non odio euismod lacinia at quis risus sed vulputate odio. Condimentum lacinia quis vel eros donec ac odio tempor. Faucibus vitae aliquet nec ullamcorper. Faucibus scelerisque eleifend donec pretium vulputate sapien nec sagittis aliquam. Massa eget egestas purus viverra accumsan in nisl. Quam vulputate dignissim suspendisse in est ante in nibh. In arcu cursus euismod quis viverra nibh cras pulvinar mattis. Eget aliquet nibh praesent tristique magna sit. Dignissim diam quis enim lobortis scelerisque fermentum dui. Pellentesque habitant morbi tristique senectus et netus et. Quam id leo in vitae turpis massa sed.
 
               Sit amet dictum sit amet justo donec enim diam vulputate. Et magnis dis parturient montes nascetur ridiculus mus mauris. Venenatis urna cursus eget nunc. Risus sed vulputate odio ut. Ultricies lacus sed turpis tincidunt id aliquet risus feugiat. Sed velit dignissim sodales ut eu sem integer. Accumsan sit amet nulla facilisi morbi tempus. Diam quis enim lobortis scelerisque. Sit amet consectetur adipiscing elit ut. Pellentesque eu tincidunt tortor aliquam nulla. Tellus id interdum velit laoreet id. Velit laoreet id donec ultrices tincidunt arcu non sodales neque. Vitae suscipit tellus mauris a diam maecenas. Eu lobortis elementum nibh tellus molestie nunc non. Faucibus scelerisque eleifend donec pretium vulputate sapien nec. In nisl nisi scelerisque eu ultrices vitae auctor. Leo vel fringilla est ullamcorper eget nulla. Sed blandit libero volutpat sed. Nunc mi ipsum faucibus vitae aliquet.
 
@@ -158,6 +162,7 @@
 
       </v-col>
 
+      <!-- Translation Col -->
       <v-col
           class="pb-7 pt-0"
           cols="12"
@@ -224,7 +229,13 @@
 </style>
 
 <script>
+
+let ToolTipWord = require("../components/Article/ToolTipWord.vue").default;
+
 export default {
+  components:{
+    ToolTipWord
+  },
   data: () => ({
     cards: 10,
 
