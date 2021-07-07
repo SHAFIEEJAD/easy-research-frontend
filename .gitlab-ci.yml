@@ -1,5 +1,5 @@
 build site:
-  image: node:latest
+  image: node:14
   stage: build
   script:
     - npm install --progress=false
