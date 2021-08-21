@@ -10,12 +10,12 @@
         </v-btn>
         <v-btn text to="about">
           <v-icon small left>fa-home</v-icon>
-          {{ $t('navAbout') }}
+          {{ $t('navMission') }}
 
         </v-btn>
         <v-btn text>
           <v-icon small left>fa-home</v-icon>
-          {{ $t('navMission') }}
+          {{ $t('navReports') }}
 
         </v-btn>
         <v-btn text>
@@ -32,7 +32,7 @@
                   v-bind="attrs"
                   v-on="on"
               >
-                Language
+                {{ $t('Language') }}
               </v-btn>
             </template>
 
@@ -41,7 +41,7 @@
                 <v-list-item-title>English</v-list-item-title>
               </v-list-item>
               <v-list-item>
-                <v-list-item-title>Arabic</v-list-item-title>
+                <v-list-item-title>عربي</v-list-item-title>
               </v-list-item>
             </v-list>
           </v-menu>
@@ -49,13 +49,13 @@
         </v-btn>
         <v-btn text>
           <v-icon small left>fa-home</v-icon>
-          Undefined
+          {{ $t('navSignUp') }}
         </v-btn>
       </v-toolbar-items>
 
       <span class="hidden-sm-and-up">
         <v-btn @click.stop="drawer = !drawer">
-          Menu
+          {{ $t('Menu') }}
         </v-btn>
       </span>
 
@@ -64,7 +64,7 @@
 
       <v-toolbar-title>
         <v-img
-            class="mx-3 "
+            class="mx-3 mx-md-1"
             max-height="90%"
             max-width="65%"
             :src="logo">
@@ -93,7 +93,7 @@ export default {
   data: function () {
     return {
       drawer:false,
-      bg:'transparent',
+      bg:'transparent with-initial-shadow',
       navbarShadow:'no-shadow',
       logo: require('@/assets/logo-white.svg'),
 
@@ -118,7 +118,7 @@ export default {
       } else {
         this.logo = require('@/assets/logo-white.svg');
         this.navbarShadow = "no-shadow"
-        this.bg = 'transparent';
+        this.bg = 'transparent with-initial-shadow';
       }
     },
   }
@@ -129,7 +129,13 @@ export default {
 <style scoped lang="scss">
 
 .no-shadow{
-  box-shadow: 0 0 0 0 , 0 0 0 0 , 0 0 0 0 !important;
+  //box-shadow: 0 0 0 0 , 0 0 0 0 , 0 0 0 0 !important;
+  box-shadow: 15px 15px #5e36af, 10px 10px 8px #5e36af, 15px 15px 8px #5e36af;
+
+}
+.with-initial-shadow{
+  //background-image: linear-gradient(to top, #e0e0e0, #d1d5e9, #b7cdf3, #8dc7fa, #41c3fe);
+
 }
 .invert-img {
   -webkit-filter: invert(1);

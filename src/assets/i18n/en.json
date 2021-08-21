@@ -1,5 +1,9 @@
 {
   "navHome": "Home",
   "navMission": "Mission",
-  "navAbout": "About"
+  "navReports": "Reports",
+  "navDonate": "Donate",
+  "Language": "Language",
+  "navSignUp": "Sign Up"
+
 }

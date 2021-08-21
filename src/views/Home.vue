@@ -1,15 +1,32 @@
 <template>
-  <v-main>
+  <v-main style="overflow: hidden; position: relative">
 
-    <v-container class="pa-0 fonty" fluid>
+    <div
+    style="height: 100%; width: 100%; opacity: 0.2;
+    content: ' ';
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: #5e36af;"
+    :style="{
+      background: 'url(' + bg02 + ')',
+      backgroundOrigin: 'border-box',
+      backgroundRepeat: 'repeat',
+    }"
+    ></div>
+    <v-container class="pa-0 mt-0"
+                 style="position: relative;"
+
+                 fluid>
+
 
       <!-- Intro Row -->
       <v-row no-gutters
-
              style="min-height: 75vh !important; "
              align="center"
              justify="space-around"
-             class="pt-0 mt-16 transparent-body " >
+             class="pt-0 mt-16 transparent-body" >
 
         <v-col
             order="last"
@@ -19,18 +36,17 @@
             align-self="center"
             cols="12"
             sm="12"
-            md="4"
-            lg="4"
+            md="6"
+            lg="6"
         >
           <h1
-              :class="{'display-2 mb-6': $vuetify.breakpoint.mdAndUp, 'display-1 mb-2': $vuetify.breakpoint.smAndDown}"
-              class="display-2 text-center fonty">
+
+              class="text-center header-2-text" style="color: #5e36af">
             المفردات الجديدة و صعوبة اللغة لن تشكل لك عائقا بعد اليوم في البحث العلمي و قراءة المنشورات العلمية بعد الان!
           </h1>
-          <h1 :class="displayClass"
-              class="display-1 mt-2 text-center">
+          <h2 class="mt-2 mb-5 text-center text--secondary" style="color: #41c3fe">
             استخدم easy research للحصول على ترجمة فورية أثناء قرائتك لبحثك العلمي
-          </h1>
+          </h2>
 
           <v-text-field
               style="width: 70%;"
@@ -60,7 +76,7 @@
         >
 
           <v-img
-              class="float-lg-left float-md-left mx-auto"
+              class="float-lg-left float-md-left mx-auto ml-lg-10"
               width="70%"
               :src="bg_01">
           </v-img>
@@ -93,7 +109,7 @@
             lg="4"
         >
           <v-img
-              class="float-lg-right float-md-right mx-auto"
+              class="float-lg-right float-md-right mx-auto mr-lg-10"
               width="70%"
               :src="bg_02">
           </v-img>
@@ -104,10 +120,10 @@
                align-self="center"
                cols="12"
                sm="12"
-               md="4"
-               lg="4"
+               md="6"
+               lg="6"
         >
-          <h1 class="display-2 text-center">
+          <h1 class="text-center header-2-text">
             خدمتنا تهدف الى تمكين المتعلمين الذين لم تتسنى لهم لافرصة لاتقان اللغة العربية من حقهم في مواصلى التعلم و تجاوز هذه الصعوبة
           </h1>
 
@@ -138,10 +154,10 @@
                lg="4"
         >
 
-          <h1 class="display-1 mt-2 text-center">
+          <h1 class="mt-5 mb-5 header-text text-center" style="color: #5e36af">
             عدد المستفيدين
           </h1>
-          <h2 class="text-center">
+          <h2 class="mt-5 mb-5 header-2-text text-center">
             65464
           </h2>
 
@@ -169,10 +185,10 @@
                lg="4"
         >
 
-          <h1 class="display-1 mt-2 text-center">
+          <h1 class="mt-5 mb-5 header-text text-center" style="color: #5e36af">
             عدد المنشورات
           </h1>
-          <h2 class="text-center">
+          <h2 class="mt-5 mb-5 header-2-text  text-center">
             65465041
           </h2>
 
@@ -203,8 +219,7 @@
             lg="4"
         >
           <v-img
-              class="float-lg-right float-md-right mx-auto
-"
+              class="float-lg-right float-md-right mx-auto mr-lg-10"
               width="70%"
               :src="bg_04">
           </v-img>
@@ -217,10 +232,10 @@
             align-self="center"
             cols="12"
             sm="12"
-            md="4"
-            lg="4"
+            md="6"
+            lg="6"
         >
-          <h1 class="display-2 text-center">
+          <h1 class="header-text mt-5 mb-5 text-center">
             تبرع لتدعم حق التعليم
           </h1>
 
@@ -237,14 +252,10 @@
 
 <style lang="scss">
 
-@font-face {
-  font-family: "Behiej";
-  src: local("Behiej"),
-  url("../assets/fonts/bahiej-janna-bold.ttf") format("truetype");
-}
 
-.fonty{
-  font-family: 'Behiej' !important;
+.home {
+  background-image: url('/src/assets/bg02.png') !important;
+  background-repeat: repeat !important;
 }
 
 h1{
@@ -261,11 +272,19 @@ h1{
     background-color: transparent !important;
   }
 
+.header-text{
+  font-size: 4em;
+}
+
+.header-2-text{
+  font-size: 2.5em;
+}
 
 </style>
 
 <script>
 export default {
+  name:"Home",
   data: () => ({
     loading: false,
     selection: 1,
@@ -274,6 +293,8 @@ export default {
     bg_02: require('@/assets/02.svg'),
     bg_03: require('@/assets/03.svg'),
     bg_04: require('@/assets/04.svg'),
+    bg01: require('@/assets/bg01.png'),
+    bg02: require('@/assets/bg02.png'),
 
   }),
 
