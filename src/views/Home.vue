@@ -2,7 +2,7 @@
   <v-main style="overflow: hidden; position: relative">
 
     <div
-    style="height: 100%; width: 100%; opacity: 0.2;
+    style="height: 100%; width: 100%; opacity: 0.4;
     content: ' ';
     display: block;
     position: absolute;
