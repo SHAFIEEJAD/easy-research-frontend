@@ -1,214 +1,210 @@
 <template>
+  <v-main style="overflow: hidden; position: relative">
 
-  <v-container dir="ltr" class="pa-0" fluid>
-
-    <!-- Title Row -->
-    <v-row no-gutters
-           dir="ltr"
-           align="center"
-           justify="space-around"
-           class="pt-0 mt-16 transparent-body " >
-
-      <v-col
-          class="pl-16 mb-4"
-          align-self="start"
-          cols="12"
-          sm="12"
-          md="12"
-          lg="12"
-      >
-
-        <h1
-            class="display-1 mt-6 text-left">
-          The Article Title Is Located Completely Here...
-        </h1>
-
-
-      </v-col>
-
-      <v-col
-          class="pl-16"
-          align-self="start"
-          cols="12"
-          sm="12"
-          md="6"
-          lg="6"
-      >
-
-        <p
-            class="text--primary pl-6 mt-1 mb-2 text-left">
-          Authors: Author Name - Author Name - Author Name
-        </p>
-
-
-      </v-col>
-
-      <v-col
-          class="pl-16"
-          align-self="start"
-          cols="12"
-          sm="12"
-          md="6"
-          lg="6"
-      >
-
-        <p
-            class="text--primary pl-6 mt-1 mb-2 text-left">
-          Journal: The Journal Name
-        </p>
-
-
-      </v-col>
-
-      <v-col
-          class="pl-16"
-          align-self="start"
-          cols="12"
-          sm="12"
-          md="6"
-          lg="6"
-      >
-
-        <p
-            class="text--secondary pl-6 mt-1 mb-2 text-left">
-          Publish Date: 02-11-2020
-        </p>
-
-
-      </v-col>
-
-      <v-col
-          class="pl-16"
-          align-self="start"
-          cols="12"
-          sm="12"
-          md="6"
-          lg="6"
-      >
-
-        <p
-            class="text--secondary pl-6 mt-1 mb-2 text-left">
-          Article Language: English
-        </p>
-
-
-      </v-col>
-
-    </v-row>
-
-    <!-- Divider -->
     <div
-        style="height: 1px !important; max-width: 90% !important; background-color: #aaa !important;"
-        class="mt-4 mb-4 mx-auto"
-        inset
+        style="height: 100%; width: 100%; opacity: 0.2;
+    content: ' ';
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: #5e36af;"
+        :style="{
+      background: 'url(' + bg02 + ')',
+      backgroundOrigin: 'border-box',
+      backgroundRepeat: 'repeat',
+    }"
     ></div>
+    <v-container class="pa-0 mt-0"
+                 style="position: relative;"
 
-    <!-- Card Row -->
-    <v-row no-gutters
-           dir="ltr"
-           align="start"
-           class="pt-0 px-10 mt-16 transparent-body " >
+                 fluid>
 
-      <v-col
-          class="pb-7 pt-0"
-          cols="12"
-          sm="12"
-          md="9"
-          lg="9"
-      >
-        <v-card
-            color="#FAFAFA"
-            style="max-width: 99% !important;"
+
+      <!-- Intro Row -->
+      <v-row no-gutters
+             style="min-height: 75vh !important; "
+             align="center"
+             justify="space-around"
+             class="pt-0 mt-16 transparent-body" >
+
+        <v-col
+
+            class=" pt-0"
+            align-self="center"
+            cols="12"
+            sm="12"
+            md="12"
+            lg="12"
         >
-          <v-card-text>
-
-            <div class="" style="font-size: 1.7em; line-height: 2rem; font-weight: normal">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Elit ut aliquam purus sit amet luctus venenatis lectus magna. Nec ultrices dui sapien eget mi proin sed libero. Ut porttitor leo a diam. Mi eget mauris pharetra et ultrices neque ornare. Pellentesque massa placerat duis ultricies lacus. Elementum integer enim neque volutpat. Dictum varius duis at consectetur lorem donec massa. Ornare lectus sit amet est placerat in egestas erat. Est placerat in egestas erat imperdiet sed. Odio ut enim blandit volutpat maecenas volutpat. Sit amet commodo nulla facilisi nullam. Varius morbi enim nunc faucibus. Nunc mattis enim ut tellus elementum sagittis vitae et. Morbi tristique senectus et netus. Vitae auctor eu augue ut lectus arcu bibendum. Pulvinar neque laoreet suspendisse interdum consectetur libero id. Donec ac odio tempor orci dapibus. Mauris sit amet massa vitae.
-
-              Lorem ipsum dolor sit amet consectetur. Mauris ultrices eros in cursus turpis. Vitae purus faucibus ornare suspendisse sed nisi. Amet purus gravida quis blandit. Sagittis nisl rhoncus mattis rhoncus. Pulvinar sapien et ligula ullamcorper malesuada proin libero nunc consequat. Non odio euismod lacinia at quis risus sed vulputate odio. Condimentum lacinia quis vel eros donec ac odio tempor. Faucibus vitae aliquet nec ullamcorper. Faucibus scelerisque eleifend donec pretium vulputate sapien nec sagittis aliquam. Massa eget egestas purus viverra accumsan in nisl. Quam vulputate dignissim suspendisse in est ante in nibh. In arcu cursus euismod quis viverra nibh cras pulvinar mattis. Eget aliquet nibh praesent tristique magna sit. Dignissim diam quis enim lobortis scelerisque fermentum dui. Pellentesque habitant morbi tristique senectus et netus et. Quam id leo in vitae turpis massa sed.
-
-              Sit amet dictum sit amet justo donec enim diam vulputate. Et magnis dis parturient montes nascetur ridiculus mus mauris. Venenatis urna cursus eget nunc. Risus sed vulputate odio ut. Ultricies lacus sed turpis tincidunt id aliquet risus feugiat. Sed velit dignissim sodales ut eu sem integer. Accumsan sit amet nulla facilisi morbi tempus. Diam quis enim lobortis scelerisque. Sit amet consectetur adipiscing elit ut. Pellentesque eu tincidunt tortor aliquam nulla. Tellus id interdum velit laoreet id. Velit laoreet id donec ultrices tincidunt arcu non sodales neque. Vitae suscipit tellus mauris a diam maecenas. Eu lobortis elementum nibh tellus molestie nunc non. Faucibus scelerisque eleifend donec pretium vulputate sapien nec. In nisl nisi scelerisque eu ultrices vitae auctor. Leo vel fringilla est ullamcorper eget nulla. Sed blandit libero volutpat sed. Nunc mi ipsum faucibus vitae aliquet.
-
-              Ligula ullamcorper malesuada proin libero nunc consequat interdum varius. Potenti nullam ac tortor vitae. Eu sem integer vitae justo eget magna. Est ultricies integer quis auctor elit sed. Est ullamcorper eget nulla facilisi etiam dignissim diam. Vel quam elementum pulvinar etiam. Pharetra magna ac placerat vestibulum lectus mauris ultrices eros in. Euismod nisi porta lorem mollis aliquam. Habitant morbi tristique senectus et netus et malesuada fames ac. Egestas pretium aenean pharetra magna. Donec et odio pellentesque diam volutpat. Pretium fusce id velit ut tortor pretium. Consectetur adipiscing elit duis tristique sollicitudin nibh. Varius morbi enim nunc faucibus a pellentesque sit. In dictum non consectetur a erat.
-
-              Posuere sollicitudin aliquam ultrices sagittis orci a. Faucibus turpis in eu mi bibendum neque. Aliquet lectus proin nibh nisl condimentum id venenatis. Mi sit amet mauris commodo quis. Purus in mollis nunc sed id semper risus. Laoreet id donec ultrices tincidunt. Pharetra magna ac placerat vestibulum lectus mauris ultrices eros. Dolor sit amet consectetur adipiscing. Tellus in hac habitasse platea dictumst vestibulum rhoncus est pellentesque. Enim nunc faucibus a pellentesque sit amet. Non consectetur a erat nam at lectus urna. Donec adipiscing tristique risus nec feugiat in. Eu volutpat odio facilisis mauris sit. Posuere urna nec tincidunt praesent semper feugiat nibh sed pulvinar. Quis enim lobortis scelerisque fermentum dui faucibus. Blandit aliquam etiam erat velit scelerisque. Sagittis orci a scelerisque purus semper eget duis at tellus. Egestas sed sed risus pretium quam vulputate dignissim. Placerat orci nulla pellentesque dignissim enim. Dolor purus non enim praesent elementum facilisis leo vel fringilla.
-
-              Risus nec feugiat in fermentum posuere urna nec. Aliquet bibendum enim facilisis gravida neque convallis. In eu mi bibendum neque egestas congue quisque egestas. Porta lorem mollis aliquam ut porttitor leo a diam. Eu volutpat odio facilisis mauris sit. Ut sem viverra aliquet eget sit amet tellus cras adipiscing. Accumsan lacus vel facilisis volutpat est velit egestas. Ornare arcu dui vivamus arcu felis. Nunc id cursus metus aliquam eleifend. Nisl suscipit adipiscing bibendum est ultricies. At in tellus integer feugiat. Tortor at auctor urna nunc. Diam sit amet nisl suscipit adipiscing bibendum est. Morbi tincidunt ornare massa eget egestas purus viverra accumsan in. Laoreet suspendisse interdum consectetur libero id. Erat velit scelerisque in dictum non consectetur. Sed pulvinar proin gravida hendrerit lectus. Ultricies mi quis hendrerit dolor magna. Phasellus vestibulum lorem sed risus ultricies. Integer vitae justo eget magna fermentum iaculis.
-
-              Proin sagittis nisl rhoncus mattis rhoncus urna neque viverra justo. Iaculis at erat pellentesque adipiscing. Quis risus sed vulputate odio ut. Aliquam sem fringilla ut morbi tincidunt augue interdum velit. Donec ac odio tempor orci dapibus ultrices in. Faucibus scelerisque eleifend donec pretium. Donec et odio pellentesque diam volutpat commodo sed egestas egestas. Odio pellentesque diam volutpat commodo sed egestas egestas. Eu scelerisque felis imperdiet proin. Nisi porta lorem mollis aliquam ut porttitor leo a. Lacus sed turpis tincidunt id aliquet. Sit amet facilisis magna etiam tempor orci eu. Dapibus ultrices in iaculis nunc sed augue. Ultrices dui sapien eget mi.
-
-              Facilisis volutpat est velit egestas. Sagittis id consectetur purus ut. Nascetur ridiculus mus mauris vitae ultricies. Est placerat in egestas erat imperdiet. Neque viverra justo nec ultrices dui sapien. Cursus sit amet dictum sit amet justo. At in tellus integer feugiat scelerisque varius morbi enim nunc. Libero id faucibus nisl tincidunt. Tempor id eu nisl nunc mi ipsum. Tincidunt id aliquet risus feugiat in ante metus dictum at.
-
-              Fermentum iaculis eu non diam phasellus. Vel quam elementum pulvinar etiam non. Neque laoreet suspendisse interdum consectetur libero. In nulla posuere sollicitudin aliquam ultrices sagittis orci. Neque viverra justo nec ultrices. Cursus turpis massa tincidunt dui ut ornare lectus sit amet. Justo laoreet sit amet cursus sit. Leo duis ut diam quam nulla porttitor massa. Pretium lectus quam id leo in vitae turpis. Rhoncus mattis rhoncus urna neque viverra. Turpis egestas pretium aenean pharetra magna ac placerat vestibulum. Nec dui nunc mattis enim ut tellus elementum sagittis. Venenatis cras sed felis eget velit. Varius quam quisque id diam vel quam. Nullam eget felis eget nunc lobortis mattis aliquam faucibus purus. Donec pretium vulputate sapien nec. Sapien faucibus et molestie ac. Et malesuada fames ac turpis egestas. Vulputate odio ut enim blandit.
-
-              Vitae suscipit tellus mauris a diam maecenas. Cras adipiscing enim eu turpis egestas pretium aenean pharetra. Pellentesque dignissim enim sit amet venenatis urna cursus eget. Duis at tellus at urna condimentum mattis pellentesque id nibh. Facilisis magna etiam tempor orci eu. Elementum pulvinar etiam non quam lacus suspendisse faucibus interdum posuere. Nulla facilisi nullam vehicula ipsum a arcu cursus vitae. Diam donec adipiscing tristique risus nec feugiat in fermentum. Morbi tristique senectus et netus et malesuada fames ac turpis. Orci porta non pulvinar neque laoreet suspendisse interdum consectetur. Aliquam sem et tortor consequat id porta nibh venenatis cras.
-            </div>
-          </v-card-text>
-
-          <!--            <v-card-actions>-->
-          <!--              <v-btn-->
-          <!--                  text-->
-          <!--                  color="deep-purple accent-4"-->
-          <!--              >-->
-          <!--                قراءة البحث-->
-          <!--              </v-btn>-->
-          <!--            </v-card-actions>-->
-        </v-card>
+          <h1
+              class="text-center header-2-text" style="color: #5e36af">
+            قم بالتسجيل في المنصة لتتمتع بالعديد من الميزات التي نوفرها لمجتمع الباحثين
+          </h1>
 
 
-      </v-col>
+        </v-col>
 
-      <v-col
-          class="pb-7 pt-0"
-          cols="12"
-          sm="12"
-          md="3"
-          lg="3"
-      >
-        <v-card
-            color="#FAFAFA"
-            style="max-width: 99% !important;"
+        <v-col
+            order="first"
+            order-lg="last"
+            order-md="last"
+            class="transparent-body "
+            cols="12"
+            sm="12"
+            md="12"
+            lg="12"
         >
-          <v-card-text>
 
-            <div class="text--primary" style="font-size: 1.8em; line-height: 2rem;">
-              Translate Words Here:
-            </div>
-          </v-card-text>
+          <v-form v-model="valid">
+            <v-container>
+              <v-row>
+                <v-col
+                    cols="12"
+                    md="6"
+                >
+                  <v-text-field
+                      v-model="firstname"
+                      :rules="nameRules"
+                      :counter="10"
+                      :label="$t('formFirstName')"
+                      required
+                  ></v-text-field>
+                </v-col>
 
-          <v-text-field
-              background-color="#E0F7FA"
-              style="width: 95%;"
-              class="mx-auto"
-              label="ترجم"
-              placeholder=""
-              filled
-              rounded
-          ></v-text-field>
+                <v-col
+                    cols="12"
+                    md="6"
+                >
+                  <v-text-field
+                      v-model="lastname"
+                      :rules="nameRules"
+                      :counter="10"
+                      :label="$t('formLastName')"
+                      required
+                  ></v-text-field>
+                </v-col>
 
-          <!--            <v-card-actions>-->
-          <!--              <v-btn-->
-          <!--                  text-->
-          <!--                  color="deep-purple accent-4"-->
-          <!--              >-->
-          <!--                قراءة البحث-->
-          <!--              </v-btn>-->
-          <!--            </v-card-actions>-->
-        </v-card>
+                <v-col
+                    cols="12"
+                    md="6"
+                >
+                  <v-text-field
+                      v-model="email"
+                      :rules="emailRules"
+                      :label="$t('formEmail')"
+                      required
+                  ></v-text-field>
+                </v-col>
+
+                <v-col
+                    cols="12"
+                    md="6"
+                >
+                  <v-text-field
+                      v-model="lastname"
+                      :rules="nameRules"
+                      :counter="10"
+                      :label="$t('formPhone')"
+                      required
+                  ></v-text-field>
+                </v-col>
+
+                <v-col
+                    cols="12"
+                    md="6"
+                >
+                  <v-text-field
+                      v-model="lastname"
+                      :rules="nameRules"
+                      :counter="10"
+                      :label="$t('formPassword')"
+                      required
+                  ></v-text-field>
+                </v-col>
+
+                <v-col
+                    cols="12"
+                    md="6"
+                >
+                  <v-text-field
+                      v-model="lastname"
+                      :rules="nameRules"
+                      :counter="10"
+                      :label="$t('formConfirmPassword')"
+                      required
+                  ></v-text-field>
+                </v-col>
+
+                <v-col
+                    cols="12"
+                    md="6"
+                    align-self="center"
+                    align="space-around"
+                >
+                  <v-btn
+                      align-self="center"
+                      align="space-around"
+                      color="primary"
+                      class="mr-4"
+                      type="submit"
+                      :disabled="invalid"
+                  >
+                    تسجيل
+                  </v-btn>
+                  <v-btn
+                      align-self="center"
+                      align="space-around"
+                      class="mr-6"
+                      @click="clear">
+                    ألغاء
+                  </v-btn>
+                </v-col>
 
 
-      </v-col>
 
-    </v-row>
-
+              </v-row>
 
 
-  </v-container>
+            </v-container>
 
+
+          </v-form>
+
+
+        </v-col>
+
+
+
+
+      </v-row>
+
+      <!-- Divider -->
+      <div
+          style="height: 2px !important; max-width: 80% !important; background-color: #aaa !important;"
+          class="my-12 mx-auto"
+          inset
+      ></div>
+
+
+
+
+    </v-container>
+
+  </v-main>
 </template>
 
 <style lang="scss">
 
+
+.home {
+  background-image: url('/src/assets/bg02.png') !important;
+  background-repeat: repeat !important;
+}
+
+h1{
+  font-family: 'Behiej' !important;
+}
 #wrapper{
   position: relative;
   margin: 0 !important;
@@ -220,13 +216,25 @@
   background-color: transparent !important;
 }
 
+.header-text{
+  font-size: 4em;
+}
+
+.header-2-text{
+  font-size: 2.5em;
+}
 
 </style>
 
 <script>
 export default {
+  name:"SignUp",
   data: () => ({
-    cards: 10,
+    loading: false,
+    selection: 1,
+    logo: require('@/assets/logo.svg'),
+    bg01: require('@/assets/bg01.png'),
+    bg02: require('@/assets/bg02.png'),
 
   }),
 

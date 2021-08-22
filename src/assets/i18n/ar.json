@@ -4,5 +4,11 @@
   "navReports": "تقارير",
   "navDonate": "دعم المشروع",
   "Language": "اللغة",
-  "navSignUp": "التسجيل"
+  "navSignUp": "التسجيل",
+  "formFirstName": "الاسم",
+  "formLastName": "الكنية",
+  "formEmail": "البريد الالكتروني",
+  "formPhone": "الهاتف",
+  "formPassword": "كلمة السر",
+  "formConfirmPassword": "تأكيد كلمة السر"
 }

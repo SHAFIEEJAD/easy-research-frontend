@@ -4,29 +4,23 @@
     <v-app-bar app :color="bg" :class="navbarShadow" fixed>
 
       <v-toolbar-items class="hidden-xs-only">
-        <v-btn text to="/">
+        <v-btn text :to="{name:'Home', hash:'#start'}">
           <v-icon small left>fa-home</v-icon>
           {{ $t('navHome') }}
         </v-btn>
-        <v-btn text to="about">
+        <v-btn text :to="{name:'Home', hash:'#mission'}">
           <v-icon small left>fa-bullseye</v-icon>
           {{ $t('navMission') }}
 
         </v-btn>
-        <v-btn text>
+        <v-btn text :to="{name:'Home', hash:'#reports'}">
           <v-icon small left>fa-chart-bar</v-icon>
           {{ $t('navReports') }}
 
         </v-btn>
-        <v-btn text>
+        <v-btn :to="{name:'Home', hash:'#donate'}" text>
           <v-icon small left>fa-donate</v-icon>
-<!--          <router-link-->
-<!--          :to="{name:'Home', hash:'#donate'}"-->
-<!--          >-->
-<!--            {{ $t('navDonate') }}-->
-<!--          </router-link>-->
           {{ $t('navDonate') }}
-
         </v-btn>
         <v-btn text>
           <v-icon small left>fa-language</v-icon>
@@ -57,7 +51,7 @@
           </v-menu>
 
         </v-btn>
-        <v-btn color="primary">
+        <v-btn to="register" color="primary">
           <v-icon small left>fa-user-plus</v-icon>
           {{ $t('navSignUp') }}
         </v-btn>

@@ -17,12 +17,11 @@
     ></div>
     <v-container class="pa-0 mt-0"
                  style="position: relative;"
-
                  fluid>
 
 
       <!-- Intro Row -->
-      <v-row no-gutters
+      <v-row id="start" no-gutters
              style="min-height: 75vh !important; "
              align="center"
              justify="space-around"
@@ -90,13 +89,14 @@
 
       <!-- Divider -->
       <div
+          id="mission"
           style="height: 2px !important; max-width: 80% !important; background-color: #aaa !important;"
           class="my-12 mx-auto"
           inset
       ></div>
 
       <!-- Vision Row -->
-      <v-row no-gutters
+      <v-row  no-gutters
              style="min-height: 75vh !important; "
              align="center"
              justify="space-around"
@@ -134,6 +134,7 @@
 
       <!-- Divider -->
       <div
+          id="reports"
           style="height: 2px !important; max-width: 80% !important; background-color: #aaa !important;"
           class="my-12 mx-auto"
           inset
@@ -199,10 +200,10 @@
 
       <!-- Divider -->
       <div
+          id="donate"
           style="height: 2px !important; max-width: 80% !important; background-color: #aaa !important;"
           class="my-12 mx-auto"
           inset
-          id="donate"
 
       ></div>
 

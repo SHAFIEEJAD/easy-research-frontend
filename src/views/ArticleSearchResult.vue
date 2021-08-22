@@ -21,8 +21,8 @@
           lg="4"
       >
 
-        <h1 :class="displayClass"
-            class="display-1 mt-2 text-center">
+        <h1 style="color: #5e36af"
+            class="mt-12 text-center">
           نتيجة البحث عن: "Raouf Hamdan"
         </h1>
 
@@ -113,7 +113,7 @@
 <script>
 export default {
   data: () => ({
-    cards: 10,
+    cards: 3,
 
   }),
 
