@@ -1,25 +1,101 @@
 <template>
 <v-container fluid>
-  <v-row class="grey" style="height: 15vh">
+  <v-row style="min-height: 15vh; background-color: #707070">
     <v-col
         align-self="center"
+        align="center"
              cols="12"
              sm="12"
              md="4"
              lg="4"
-        class="blue">
-
-      Hello
+        class=""
+        style="box-sizing: border-box !important;  border-left: white solid 0.2em !important;"
+    >
+    <p
+        class="text-center text--white"
+        style="margin-bottom: 0  !important; min-height: 36px !important; color: #fff; font-size: 1.5rem;">
+      سنكون سعداء بتواصلكم معنا
+    </p>
     </v-col >
 
     <v-col
-        align-self="center"
+        align-self="left"
              cols="12"
              sm="12"
              md="4"
              lg="4"
-        class="yellow">
-      Second
+        class="">
+      <v-row>
+        <v-col
+            class="pa-0 mt-4"
+            align="left"
+            align-self="center"
+            cols="6"
+            sm="6"
+            md="6"
+            lg="6"
+            offset="2"
+        >
+          <v-btn text>
+                      <span class="ml-2"  style="font-size: 1rem; color: #fff; " >
+            email
+          </span>
+            <v-img
+                class=""
+                max-width="20"
+                max-height="20"
+                :src="email">
+            </v-img>
+          </v-btn>
+        </v-col>
+        <v-col
+            class="pa-0"
+            align="left"
+            align-self="center"
+            cols="6"
+            sm="6"
+            md="6"
+            lg="6"
+            offset="2"
+
+        >
+          <v-btn text>
+                      <span class="ml-2"  style="font-size: 1rem; color: #fff; " >
+            Facebook
+          </span>
+            <v-img
+                class=""
+                max-width="20"
+                max-height="20"
+                :src="facebook">
+            </v-img>
+          </v-btn>
+        </v-col>
+        <v-col
+            class="pa-0 mb-3"
+            align="left"
+            align-self="center"
+            cols="6"
+            sm="6"
+            md="6"
+            lg="6"
+            offset="2"
+
+        >
+          <v-btn text>
+                      <span class="ml-2"  style="font-size: 1rem; color: #fff; " >
+            LinkedIn
+          </span>
+            <v-img
+                class=""
+                max-width="20"
+                max-height="20"
+                :src="linkedin">
+            </v-img>
+          </v-btn>
+        </v-col>
+
+      </v-row>
     </v-col>
 
     <v-col
@@ -48,7 +124,10 @@
 export default {
   name: "AppFooter",
   data: () => ({
-    logo: require('@/assets/logo-white.svg'),
+    logo: require('@/assets/logo-white-original-copy.svg'),
+    linkedin: require('@/assets/ln.png'),
+    facebook: require('@/assets/fb.png'),
+    email: require('@/assets/email.png'),
   }),
 
 }

@@ -37,6 +37,24 @@ const router = new VueRouter({
   mode: "history",
   base: process.env.BASE_URL,
   routes,
+  linkActiveClass: "active", // active class for non-exact links.
+  linkExactActiveClass: "active" , // active class for *exact* links.
+  scrollBehavior (to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    } else {
+      const  position = {};
+      if (to.hash){
+        position.selector = to.hash;
+        if (document.querySelector(to.hash)){
+          return position;
+        }
+        return false;
+      }
+    }
+
+  }
+
 });
 
 export default router;

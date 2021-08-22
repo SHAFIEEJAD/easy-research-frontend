@@ -42,16 +42,16 @@
           <h1
 
               class="text-center header-2-text" style="color: #5e36af">
-            المفردات الجديدة و صعوبة اللغة لن تشكل لك عائقا بعد اليوم في البحث العلمي و قراءة المنشورات العلمية بعد الان!
+            المفردات الجديدة و صعوبات اللغة لن تشكل لك عائقا بعد اليوم في البحث العلمي و قراءة المنشورات العلمية بلغات أخرى!
           </h1>
           <h2 class="mt-2 mb-5 text-center text--secondary" style="color: #41c3fe">
-            استخدم easy research للحصول على ترجمة فورية أثناء قرائتك لبحثك العلمي
+            استخدم easy research للحصول على ترجمة فورية أثناء قرائتك لأي بحث علمي
           </h2>
 
           <v-text-field
               style="width: 70%;"
               class="mx-auto"
-              label="أدخل عنوان الورقة البحثية أو الموضوع"
+              label="أدخل عنوان الورقة البحثية أو الموضوع أو اسم المؤلف"
               placeholder="Dense & Rounded"
               filled
               rounded
@@ -124,7 +124,7 @@
                lg="6"
         >
           <h1 class="text-center header-2-text">
-            خدمتنا تهدف الى تمكين المتعلمين الذين لم تتسنى لهم لافرصة لاتقان اللغة العربية من حقهم في مواصلى التعلم و تجاوز هذه الصعوبة
+            خدمتنا تهدف الى تمكين المتعلمين الذين لم تسنح لهم الفرصة لاتقان اللغات الأجنبية من حقهم في مواصلة التعلم و تجاوز هذه الصعوبة
           </h1>
 
         </v-col>
@@ -155,7 +155,7 @@
         >
 
           <h1 class="mt-5 mb-5 header-text text-center" style="color: #5e36af">
-            عدد المستفيدين
+            عدد المستخدمين
           </h1>
           <h2 class="mt-5 mb-5 header-2-text text-center">
             65464
@@ -202,6 +202,8 @@
           style="height: 2px !important; max-width: 80% !important; background-color: #aaa !important;"
           class="my-12 mx-auto"
           inset
+          id="donate"
+
       ></div>
 
       <!-- Donate Row -->
@@ -239,6 +241,72 @@
             تبرع لتدعم حق التعليم
           </h1>
 
+          <v-row>
+
+            <v-col
+                align="center"
+                class="header-2-text pt-0"
+                align-self="center"
+                cols="12"
+                sm="12"
+                md="6"
+                lg="6"
+            >
+              <v-btn
+                  class="ma-2 header-text"
+                  x-large
+                  color="indigo darken-3"
+                  outlined
+                  rounded
+                  width="160"
+                  height="60"
+              >
+                <span class="ml-2" >
+                  Patreon
+                </span>
+                <v-img
+                    class="mx-auto"
+                    max-width="32"
+                    max-height="32"
+                    :src="patreon">
+                </v-img>
+
+              </v-btn>
+            </v-col>
+
+            <v-col
+                align="center"
+                class="header-2-text pt-0"
+                align-self="center"
+                cols="12"
+                sm="12"
+                md="6"
+                lg="6"
+            >
+              <v-btn
+                  class="ma-2 header-text"
+                  x-large
+                  color="indigo darken-3"
+                  outlined
+                  rounded
+                  width="160"
+                  height="60"
+              >
+                <span >
+                  Paypal
+                </span>
+                <v-img
+                    class="mx-auto"
+                    max-width="32"
+                    max-height="32"
+                    :src="paypal">
+                </v-img>
+
+              </v-btn>
+
+            </v-col>
+
+          </v-row>
         </v-col>
 
 
@@ -295,6 +363,8 @@ export default {
     bg_04: require('@/assets/04.svg'),
     bg01: require('@/assets/bg01.png'),
     bg02: require('@/assets/bg02.png'),
+    patreon: require('@/assets/patreon.svg'),
+    paypal: require('@/assets/paypal.svg'),
 
   }),
 

@@ -9,17 +9,27 @@
           {{ $t('navHome') }}
         </v-btn>
         <v-btn text to="about">
-          <v-icon small left>fa-home</v-icon>
+          <v-icon small left>fa-bullseye</v-icon>
           {{ $t('navMission') }}
 
         </v-btn>
         <v-btn text>
-          <v-icon small left>fa-home</v-icon>
+          <v-icon small left>fa-chart-bar</v-icon>
           {{ $t('navReports') }}
 
         </v-btn>
         <v-btn text>
-          <v-icon small left>fa-home</v-icon>
+          <v-icon small left>fa-donate</v-icon>
+<!--          <router-link-->
+<!--          :to="{name:'Home', hash:'#donate'}"-->
+<!--          >-->
+<!--            {{ $t('navDonate') }}-->
+<!--          </router-link>-->
+          {{ $t('navDonate') }}
+
+        </v-btn>
+        <v-btn text>
+          <v-icon small left>fa-language</v-icon>
           <v-menu
               transition="slide-x-transition"
               bottom
@@ -47,8 +57,8 @@
           </v-menu>
 
         </v-btn>
-        <v-btn text>
-          <v-icon small left>fa-home</v-icon>
+        <v-btn color="primary">
+          <v-icon small left>fa-user-plus</v-icon>
           {{ $t('navSignUp') }}
         </v-btn>
       </v-toolbar-items>
