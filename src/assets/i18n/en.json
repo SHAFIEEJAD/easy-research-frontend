@@ -10,6 +10,7 @@
   "formEmail": "Email",
   "formPhone": "Phone",
   "formPassword": "Password",
-  "formConfirmPassword": "Confirm Password"
+  "formConfirmPassword": "Confirm Password",
+  "formSignIn": "Sign In"
 
 }

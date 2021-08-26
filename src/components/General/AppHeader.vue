@@ -51,7 +51,7 @@
           </v-menu>
 
         </v-btn>
-        <v-btn to="register" color="primary">
+        <v-btn to="login" color="primary">
           <v-icon small left>fa-user-plus</v-icon>
           {{ $t('navSignUp') }}
         </v-btn>

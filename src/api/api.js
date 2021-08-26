@@ -1,0 +1,23 @@
+import axios from "axios";
+
+let instance = axios.create({
+    withCredentials:true,
+    headers: {
+        "Content-type": "application/json",
+        'Access-Control-Allow-Origin' : '*',
+        "Access-Control-Allow-Methods":"GET,PUT,POST,DELETE,PATCH,OPTIONS"
+    }
+});
+
+instance.interceptors.request.use(request => {
+    request.headers.common['Accept'] = 'application/json';
+    request.headers.common['Content-Type'] = 'application/json';
+    return request;
+});
+
+instance.interceptors.response.use(
+    response => {return response;},
+    error => {return Promise.reject(error);}
+);
+
+export default instance;

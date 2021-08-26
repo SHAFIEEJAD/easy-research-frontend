@@ -34,11 +34,14 @@ const routes = [
   {
     path: "/register",
     name: "SignUp",
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
     component: () =>
-        import(/* webpackChunkName: "about" */ "../views/SignUp.vue"),
+        import("../views/SignUp.vue"),
+  },
+  {
+    path: "/login",
+    name: "SignIn",
+    component: () =>
+        import("../views/SignIn.vue"),
   },
 ];
 

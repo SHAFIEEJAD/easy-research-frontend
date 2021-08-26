@@ -248,23 +248,6 @@ export default {
   computed: {
     displayClass() {
       let classString = ''
-      switch (this.$vuetify.breakpoint.name) {
-        case 'xs':
-          classString = 'headline'
-          break
-        case 'sm':
-          classString = 'display-1'
-          break
-        case 'md':
-          classString = 'display-2'
-          break
-        case 'lg':
-          classString = 'display-3'
-          break
-        case 'xl':
-          classString = 'display-4'
-          break
-      }
       return classString
     }
   },
