@@ -51,7 +51,9 @@
               style="width: 70%;"
               class="mx-auto"
               label="أدخل عنوان الورقة البحثية أو الموضوع أو اسم المؤلف"
-              placeholder="Dense & Rounded"
+              placeholder=""
+              v-model="searchQuery"
+              @keyup.enter="search"
               filled
               rounded
               dense
@@ -352,6 +354,9 @@ h1{
 </style>
 
 <script>
+
+import repository from "../api/repository";
+
 export default {
   name:"Home",
   data: () => ({
@@ -366,10 +371,21 @@ export default {
     bg02: require('@/assets/bg02.png'),
     patreon: require('@/assets/patreon.svg'),
     paypal: require('@/assets/paypal.svg'),
-
+    searchQuery:'',
   }),
 
   methods: {
+    async search(){
+
+      const {data} = await repository.search(this.searchQuery);
+      if (data){
+        this.$store.state.searchResult = data;
+        await this.$router.push({name:'ArticleSearchResult', params: { query: this.searchQuery }});
+      }
+
+    },
+
+
     reserve() {
       this.loading = true;
       setTimeout(() => (this.loading = false), 2000)

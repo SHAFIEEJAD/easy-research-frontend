@@ -1,5 +1,6 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
+import middleware from "../router/middleware";
 import Home from "../views/Home.vue";
 import ArticleSearchResult from "../views/ArticleSearchResult";
 import ArticleDetails from "../views/ArticleDetails";
@@ -16,11 +17,13 @@ const routes = [
     path: "/article/search/:query",
     name: "ArticleSearchResult",
     component: ArticleSearchResult,
+    beforeEnter: middleware.user
   },
   {
     path: "/article/:id",
     name: "ArticleDetails",
     component: ArticleDetails,
+    beforeEnter: middleware.user
   },
   {
     path: "/about",
@@ -36,12 +39,14 @@ const routes = [
     name: "SignUp",
     component: () =>
         import("../views/SignUp.vue"),
+    beforeEnter: middleware.guest
   },
   {
     path: "/login",
     name: "SignIn",
     component: () =>
         import("../views/SignIn.vue"),
+    beforeEnter: middleware.guest
   },
 ];
 

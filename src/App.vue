@@ -32,6 +32,7 @@
 import AppHeader from "./components/General/AppHeader";
 import AppFooter from "./components/General/AppFooter";
 export default {
-  components: {AppFooter, AppHeader}
+  components: {AppFooter, AppHeader},
+
 }
 </script>

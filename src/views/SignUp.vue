@@ -56,7 +56,10 @@
             lg="12"
         >
 
-          <v-form v-model="valid">
+          <v-form
+              @submit.prevent="submit"
+              v-model="valid">
+
             <v-container>
               <v-row>
                 <v-col
@@ -64,7 +67,7 @@
                     md="6"
                 >
                   <v-text-field
-                      v-model="firstname"
+                      v-model="user.firstname"
                       :rules="nameRules"
                       :counter="10"
                       :label="$t('formFirstName')"
@@ -77,7 +80,7 @@
                     md="6"
                 >
                   <v-text-field
-                      v-model="lastname"
+                      v-model="user.lastname"
                       :rules="nameRules"
                       :counter="10"
                       :label="$t('formLastName')"
@@ -90,7 +93,7 @@
                     md="6"
                 >
                   <v-text-field
-                      v-model="email"
+                      v-model="user.email"
                       :rules="emailRules"
                       :label="$t('formEmail')"
                       required
@@ -102,7 +105,7 @@
                     md="6"
                 >
                   <v-text-field
-                      v-model="lastname"
+                      v-model="user.phone"
                       :rules="nameRules"
                       :counter="10"
                       :label="$t('formPhone')"
@@ -115,7 +118,7 @@
                     md="6"
                 >
                   <v-text-field
-                      v-model="lastname"
+                      v-model="user.password"
                       :rules="nameRules"
                       :counter="10"
                       :label="$t('formPassword')"
@@ -128,7 +131,7 @@
                     md="6"
                 >
                   <v-text-field
-                      v-model="lastname"
+                      v-model="user.password_confirmation"
                       :rules="nameRules"
                       :counter="10"
                       :label="$t('formConfirmPassword')"
@@ -149,6 +152,7 @@
                       class="mr-4"
                       type="submit"
                       :disabled="invalid"
+                      @click="signUp"
                   >
                     تسجيل
                   </v-btn>
@@ -156,7 +160,7 @@
                       align-self="center"
                       align="space-around"
                       class="mr-6"
-                      @click="clear">
+                      >
                     ألغاء
                   </v-btn>
                 </v-col>
@@ -231,18 +235,56 @@ export default {
   name:"SignUp",
   data: () => ({
     loading: false,
+    user:{
+      name:'fixed temp name',
+      firstname:'',
+      lastname:'',
+      email:'',
+      phone:'',
+      password:'',
+      password_confirmation:''
+    },
     selection: 1,
     logo: require('@/assets/logo.svg'),
     bg01: require('@/assets/bg01.png'),
     bg02: require('@/assets/bg02.png'),
+    valid: true,
+    invalid: false,
+    nameRules: [
+      v => !!v || 'Name is required',
+      v => (v && v.length <= 10) || 'Name must be less than 10 characters',
+    ],
+    email: '',
+    emailRules: [
+      v => !!v || 'E-mail is required',
+      v => /.+@.+\..+/.test(v) || 'E-mail must be valid',
+    ],
+    show1: false,
+    password: 'Password',
+    passwordRules: {
+      required: value => !!value || 'Required.',
+      min: v => v.length >= 6 || 'Min 6 characters',
+      emailMatch: () => (`The email and password you entered don't match`),
+    },
 
   }),
 
   methods: {
-    reserve() {
-      this.loading = true;
-      setTimeout(() => (this.loading = false), 2000)
-    },
+    async signUp(){
+      this.error = null;
+
+      try {
+        this.invalid = true;
+        await this.$store.dispatch('signup', this.user);
+        await this.$router.push({name:'Home'});
+      } catch (error){
+        this.error = error;
+      } finally {
+        this.loading = false;
+      }
+
+    }
+
   },
 
   computed: {

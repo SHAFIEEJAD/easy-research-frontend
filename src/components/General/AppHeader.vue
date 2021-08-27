@@ -51,10 +51,16 @@
           </v-menu>
 
         </v-btn>
-        <v-btn to="login" color="primary">
+        <v-btn v-if="!authenticated" to="login" color="primary">
           <v-icon small left>fa-user-plus</v-icon>
           {{ $t('navSignUp') }}
         </v-btn>
+
+        <v-btn v-if="authenticated" @click="logout" color="primary">
+          <v-icon small left>fa-sign-out-alt</v-icon>
+          {{ $t('navLogOut') }}
+        </v-btn>
+
       </v-toolbar-items>
 
       <span class="hidden-sm-and-up">
@@ -92,6 +98,8 @@
 </template>
 
 <script>
+import  { mapGetters } from "vuex";
+
 export default {
   name: "AppHeader",
   data: function () {
@@ -107,6 +115,11 @@ export default {
     window.onscroll = () => {
       this.changeColor();
     };
+  },
+  computed:{
+    ...mapGetters( {
+      authenticated:'authenticated'
+    }),
   },
   methods: {
     changeColor() {
@@ -124,6 +137,17 @@ export default {
         this.navbarShadow = "no-shadow"
         this.bg = 'transparent with-initial-shadow';
       }
+    },
+    async logout(){
+
+      try {
+        await this.$store.dispatch('logout');
+        await this.$router.push({name: 'Home'});
+      } catch (error){
+        console.log("Logout Error:");
+        console.log(error);
+      }
+
     },
   }
   

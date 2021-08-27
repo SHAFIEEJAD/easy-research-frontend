@@ -42,6 +42,11 @@
             قم بالتسجيل في المنصة لتتمتع بالعديد من الميزات التي نوفرها لمجتمع الباحثين
           </h1>
 
+          <h2
+              class="text-center header-3-text" >
+            ليس لديك حساب في منصتنا؟ قم
+            <router-link tag="a" :to="{name: 'SignUp'}" style="color: #41c3fe;">بإنشاء حساب</router-link>
+          </h2>
 
         </v-col>
 
@@ -152,13 +157,13 @@ h1{
 .header-2-text{
   font-size: 2.5em;
 }
+.header-3-text{
+  font-size: 1.8em;
+}
 
 </style>
 
 <script>
-
-
-
 
 export default {
   name:"SignIn",
@@ -198,9 +203,7 @@ export default {
   }),
 
   methods: {
-    submit () {
-      // this.$refs.observer.validate()
-    },
+
     reserve() {
       this.loading = true;
       setTimeout(() => (this.loading = false), 2000)

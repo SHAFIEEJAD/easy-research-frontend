@@ -6,14 +6,18 @@ Vue.use(Vuex);
 
 export default new Vuex.Store({
   state: {
-    URL:'https://www.api.easy-research.org/current/public/api/'
+    URL:'https://www.api.easy-research.org/current/public/api/',
+    searchResult:null,
+    articleDetails:null,
   },
   mutations: {},
-  actions: {},
+  actions: {
+
+  },
   modules: {
     auth:{
       state: () => ({
-        user:null
+        user:sessionStorage.user ? JSON.parse(sessionStorage.getItem('user')) : null
       }),
       getters:{
         user: state => state.user,
@@ -26,9 +30,27 @@ export default new Vuex.Store({
       },
       actions:{
         async login({commit}, user){
-          // await repository.createSession();
+
+          await repository.createSession();
           const {data} = await repository.login(user);
           commit('SET_USER', data);
+          sessionStorage.user = JSON.stringify(data)
+
+        },
+        async signup({commit}, user){
+
+          await repository.createSession();
+          const {data} = await repository.signUp(user);
+          commit('SET_USER', data);
+          sessionStorage.user = JSON.stringify(data)
+
+        },
+        async logout({commit}){
+
+          await repository.logout();
+          commit('SET_USER', null);
+          sessionStorage.removeItem('user') ;
+
         }
       }
     }

@@ -23,14 +23,11 @@
 
         <h1 style="color: #5e36af"
             class="mt-12 text-center">
-          نتيجة البحث عن: "Raouf Hamdan"
+          نتيجة البحث عن: "{{ query }}"
         </h1>
 
 
       </v-col>
-
-
-
 
 
     </v-row>
@@ -48,7 +45,7 @@
            justify="space-around"
            class="pt-0 px-10 mt-16 transparent-body " >
 
-      <v-col v-for="card in cards" :key="card"
+      <v-col v-for="item in articles" :key="item._id"
           order="last"
           order-lg="first"
           order-md="first"
@@ -64,19 +61,30 @@
             <v-card-text>
               <div>اسم المجلة</div>
               <h1 class="my-3 text--primary">
-                عنوان البحث
+                {{ item.title }}
               </h1>
-              <p>التاريخ</p>
-              <p>أسماء المؤلفين - اسم مؤلف - اسم اضافي</p>
+              <p>{{ item.datePublished }}</p>
+              <p>
+                <div v-for="(v, i) in item.authors" :key="i" style="display: block !important;">
+                  <span v-if="i === item.authors.length -1">
+                    {{ v }}
+                  </span>
+                  <span v-else>
+                    {{ v }} &nbsp;-&nbsp;
+                  </span>
+
+                </div>
+              </p>
               <div class="text--primary">
-                سطرين كاملين من ملخص عن البحث بحيث يستطيع المستعرض اخذ لمحة عن موضوع <br>
-                البحث الموجود هنا
+                {{ item.description }}
               </div>
             </v-card-text>
             <v-card-actions>
               <v-btn
                   text
                   color="deep-purple accent-4"
+                  :id="item._id"
+                  @click="showDetails(item._id)"
               >
                 قراءة البحث
               </v-btn>
@@ -111,13 +119,39 @@
 </style>
 
 <script>
+import repository from "../api/repository";
+
 export default {
   data: () => ({
     cards: 3,
-
+    articles: null,
+    query:null
   }),
-
+  beforeRouteEnter (to, from, next) {
+    next(vm => vm.getArticles(to.params.query));
+  },
+  // when route changes and this component is already rendered,
+  // the logic will be slightly different.
+  beforeRouteUpdate (to, from, next) {
+    this.articles = null;
+    this.getArticles(to.params.query);
+    next();
+  },
   methods: {
+    getArticles (query) {
+      this.query = query;
+      this.articles = this.$store.state.searchResult;
+    },
+
+    async showDetails(id){
+
+      const {data} = await repository.getArticleDetails(id);
+      if (data){
+        this.$store.state.articleDetails = data;
+        await this.$router.push({name:'ArticleSearchResult', params: { query: this.searchQuery }});
+      }
+
+    },
     reserve() {
       this.loading = true;
       setTimeout(() => (this.loading = false), 2000)
@@ -147,6 +181,7 @@ export default {
       return classString
     }
   },
+
 
 }
 </script>
