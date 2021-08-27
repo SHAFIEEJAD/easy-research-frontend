@@ -1,6 +1,6 @@
-<template>
+<template >
 
-  <v-container dir="ltr" class="pa-0" fluid>
+  <v-container v-if="article !== null"  dir="ltr" class="pa-0" fluid >
 
     <!-- Title Row -->
     <v-row no-gutters
@@ -18,9 +18,9 @@
           lg="12"
       >
 
-        <h1
+        <h1 v-if="article !== null"
             class="display-1 mt-6 text-left " style="max-width: 85%;">
-          Sclerosing pneumocytoma in a 1-year-old girl presenting with massive hemoptysis: A case report
+          {{ article.title }}
         </h1>
 
 
@@ -35,10 +35,21 @@
           lg="6"
       >
 
-        <p
-            class="text--primary pl-6 mt-1 mb-2 text-left">
-          Authors: Ibrahiem Adham - Baraa Algurra - Abdulrahman Daboul
-        </p>
+        <div class="text--primary pl-6 mt-1 mb-2 text-left">
+
+          Authors:
+          <div v-for="(v, i) in article.authors" :key="i" style="display: block !important;">
+                  <span v-if="i === article.authors.length -1">
+                    {{ v }}
+                  </span>
+            <span v-else>
+                    {{ v }} &nbsp;-&nbsp;
+                  </span>
+
+          </div>
+
+        </div>
+
 
 
       </v-col>
@@ -54,7 +65,7 @@
 
         <p
             class="text--primary pl-6 mt-1 mb-2 text-left">
-          Journal: Annals of medicine and surgery
+          Journal: {{ article.publisher }}
         </p>
 
 
@@ -71,7 +82,7 @@
 
         <p
             class="text--secondary pl-6 mt-1 mb-2 text-left">
-          Publish Date: 02-11-2020
+          Publish Date: {{ article.datePublished  }}
         </p>
 
 
@@ -88,7 +99,7 @@
 
         <p
             class="text--secondary pl-6 mt-1 mb-2 text-left">
-          Article Language: English
+<!--          Article Language: unknown-->
         </p>
 
 
@@ -123,21 +134,13 @@
         >
           <v-card-text>
 
-            <div class="" style="font-size: 1.7em; line-height: 2rem; font-weight: normal">
-
-
+            <div id="roottext"  :key="componentKey" class="" style="font-size: 1.7em; line-height: 2rem; font-weight: normal">
 
             </div>
           </v-card-text>
 
-          <!--            <v-card-actions>-->
-          <!--              <v-btn-->
-          <!--                  text-->
-          <!--                  color="deep-purple accent-4"-->
-          <!--              >-->
-          <!--                قراءة البحث-->
-          <!--              </v-btn>-->
-          <!--            </v-card-actions>-->
+
+          <ToolTipWord v-show="false" src_word="the end" dist_word="bye" ></ToolTipWord>
         </v-card>
 
 
@@ -219,10 +222,48 @@ export default {
   },
   data: () => ({
     cards: 10,
+    article:null,
+    componentKey: 0,
+    renderComponent: true,
 
   }),
+  beforeRouteEnter (to, from, next) {
+    next(vm => vm.getArticle(to.params.id));
+  },
 
+  beforeRouteUpdate (to, from, next) {
+    this.articles = null;
+    this.getArticle(to.params.id);
+    next();
+  },
+  created() {
+    this.$forceUpdate();
+    this.forceRerender();
+  },
+  mounted() {
+    this.$forceUpdate();
+    this.forceRerender();
+  },
   methods: {
+    getArticle(id) {
+      this.id = id;
+      this.article = this.$store.state.articleDetails;
+      this.$store.state.articleDetails = null;
+
+      // var h = '<div>'+ this.article.fullText +'</div>';
+      // var component = h.$mount();
+      // document.getElementById('roottext').appendChild(component.$el);
+
+    },
+    forceRerender() {
+      // Remove my-component from the DOM
+        this.renderComponent = false;
+
+        this.$nextTick(() => {
+          // Add the component back in
+          this.renderComponent = true;
+        });
+    },
     reserve() {
       this.loading = true;
       setTimeout(() => (this.loading = false), 2000)

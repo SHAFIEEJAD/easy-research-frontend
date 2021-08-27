@@ -64,7 +64,7 @@
                 {{ item.title }}
               </h1>
               <p>{{ item.datePublished }}</p>
-              <p>
+              <div>
                 <div v-for="(v, i) in item.authors" :key="i" style="display: block !important;">
                   <span v-if="i === item.authors.length -1">
                     {{ v }}
@@ -74,7 +74,7 @@
                   </span>
 
                 </div>
-              </p>
+              </div>
               <div class="text--primary">
                 {{ item.description }}
               </div>
@@ -148,7 +148,7 @@ export default {
       const {data} = await repository.getArticleDetails(id);
       if (data){
         this.$store.state.articleDetails = data;
-        await this.$router.push({name:'ArticleSearchResult', params: { query: this.searchQuery }});
+        await this.$router.push({name:'ArticleDetails', params: { id: id }});
       }
 
     },
