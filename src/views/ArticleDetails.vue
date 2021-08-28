@@ -132,15 +132,20 @@
             color="#FAFAFA"
             style="max-width: 99% !important;"
         >
-          <v-card-text>
+<!--          <ToolTipWord v-show="false" src_word="the end" dist_word="bye" ></ToolTipWord>-->
 
-            <div id="roottext"  :key="componentKey" class="" style="font-size: 1.7em; line-height: 2rem; font-weight: normal">
+          <v-card-text v-if="article !== null">
+
+            <div id="spt" v-html="article.fullText" style="font-size: 1.7em; line-height: 2rem; font-weight: normal;">Segmentation et reconnaissance du
+
+
 
             </div>
+
+
           </v-card-text>
 
 
-          <ToolTipWord v-show="false" src_word="the end" dist_word="bye" ></ToolTipWord>
         </v-card>
 
 
@@ -198,6 +203,65 @@
 
 <style lang="scss">
 
+
+sr {
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  border-bottom: #7d87a5 dotted 1px;
+  color: #5e36af;
+  margin: 3px 3px ;
+
+}
+
+d {
+  opacity: 0;
+  z-index: 99;
+  color: #ffffff;
+  width: 190px;
+  display: block;
+  font-size: 20px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  text-align: center;
+  text-shadow: 1px 1px 2px #111;
+  background: rgba(101, 100, 100, 0.9);
+  border: 1px solid rgba(34,34,34,0.9);
+  box-shadow: 0 0 3px rgba(23, 22, 22, 0.5);
+  -webkit-transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+  -ms-transition: all .2s ease-in-out;
+  transition: all .2s ease-in-out;
+  -webkit-transform: scale(0);
+  -moz-transform: scale(0);
+  -o-transform: scale(0);
+  -ms-transform: scale(0);
+  transform: scale(0);
+  position: absolute;
+  right: -80px;
+  bottom: 40px;
+}
+
+d:before,d:after {
+  content: '';
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid rgba(51,51,51,0.9);
+  position: absolute;
+  bottom: -10px;
+  left: 43%;
+}
+
+sr:hover d,a:hover d {
+  opacity: 1;
+  -webkit-transform: scale(1);
+  -moz-transform: scale(1);
+  -o-transform: scale(1);
+  -ms-transform: scale(1);
+  transform: scale(1);
+}
+
 #wrapper{
   position: relative;
   margin: 0 !important;
@@ -214,11 +278,11 @@
 
 <script>
 
-let ToolTipWord = require("../components/Article/ToolTipWord.vue").default;
+// let ToolTipWord = require("../components/Article/ToolTipWord.vue").default;
 
 export default {
   components:{
-    ToolTipWord
+    // ToolTipWord
   },
   data: () => ({
     cards: 10,
@@ -237,12 +301,11 @@ export default {
     next();
   },
   created() {
-    this.$forceUpdate();
-    this.forceRerender();
+    // document.getElementById('spt').innerHTML = this.article.fullText;
+    // this.$forceUpdate();
+    // this.forceRerender();
   },
   mounted() {
-    this.$forceUpdate();
-    this.forceRerender();
   },
   methods: {
     getArticle(id) {
@@ -260,38 +323,14 @@ export default {
         this.renderComponent = false;
 
         this.$nextTick(() => {
-          // Add the component back in
+
           this.renderComponent = true;
         });
-    },
-    reserve() {
-      this.loading = true;
-      setTimeout(() => (this.loading = false), 2000)
     },
   },
 
   computed: {
-    displayClass() {
-      let classString = ''
-      switch (this.$vuetify.breakpoint.name) {
-        case 'xs':
-          classString = 'headline'
-          break
-        case 'sm':
-          classString = 'display-1'
-          break
-        case 'md':
-          classString = 'display-2'
-          break
-        case 'lg':
-          classString = 'display-3'
-          break
-        case 'xl':
-          classString = 'display-4'
-          break
-      }
-      return classString
-    }
+
   },
 
 }
