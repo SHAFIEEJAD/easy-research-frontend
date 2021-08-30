@@ -58,15 +58,16 @@
       >
           <v-card
           >
-            <v-card-text>
-              <div>اسم المجلة</div>
+            <v-card-text dir="ltr">
+              <div>{{ item.publisher ? item.publisher : "Publisher name isn't available"  }}</div>
               <h1 class="my-3 text--primary">
                 {{ item.title }}
               </h1>
               <p>{{ item.datePublished }}</p>
               <div>
-                <div v-for="(v, i) in item.authors" :key="i" style="display: block !important;">
-                  <span v-if="i === item.authors.length -1">
+                Authors:&nbsp;
+                <div v-for="(v, i) in item.authors" :key="i" style="display: inline !important;">
+                  <span v-if="i === item.authors.length -1" >
                     {{ v }}
                   </span>
                   <span v-else>
@@ -138,6 +139,10 @@ export default {
     next();
   },
   methods: {
+    changeRTL () {
+      this.$vuetify.rtl = false;
+    },
+
     getArticles (query) {
       this.query = query;
       this.articles = this.$store.state.searchResult;
