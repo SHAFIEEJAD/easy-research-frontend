@@ -105,6 +105,7 @@
 
 <style lang="scss">
 
+
 #wrapper{
   position: relative;
   margin: 0 !important;
@@ -143,18 +144,20 @@ export default {
       this.$vuetify.rtl = false;
     },
 
-    getArticles (query) {
+    async getArticles (query) {
       this.query = query;
-      this.articles = this.$store.state.searchResult;
+
+      const {data} = await repository.search(this.query);
+      if (data){
+        this.articles = data;
+        this.$store.state.searchResult = data;
+      }
+
     },
 
     async showDetails(id){
 
-      const {data} = await repository.getArticleDetails(id);
-      if (data){
-        this.$store.state.articleDetails = data;
-        await this.$router.push({name:'ArticleDetails', params: { id: id }});
-      }
+      await this.$router.push({name:'ArticleDetails', params: { id: id }});
 
     },
     reserve() {

@@ -278,17 +278,16 @@ sr:hover d,a:hover d {
 
 <script>
 
-// let ToolTipWord = require("../components/Article/ToolTipWord.vue").default;
+
+import repository from "../api/repository";
 
 export default {
   components:{
-    // ToolTipWord
+
   },
   data: () => ({
-    cards: 10,
+
     article:null,
-    componentKey: 0,
-    renderComponent: true,
 
   }),
   beforeRouteEnter (to, from, next) {
@@ -301,37 +300,23 @@ export default {
     next();
   },
   created() {
-    // document.getElementById('spt').innerHTML = this.article.fullText;
-    // this.$forceUpdate();
-    // this.forceRerender();
+
   },
   mounted() {
   },
   methods: {
-    getArticle(id) {
+    async getArticle(id) {
       this.id = id;
-      this.article = this.$store.state.articleDetails;
-      this.$store.state.articleDetails = null;
 
-      // var h = '<div>'+ this.article.fullText +'</div>';
-      // var component = h.$mount();
-      // document.getElementById('roottext').appendChild(component.$el);
+      const {data} = await repository.getArticleDetails(id);
+      if (data){
+        this.article = data;
+      }
 
     },
-    forceRerender() {
-      // Remove my-component from the DOM
-        this.renderComponent = false;
-
-        this.$nextTick(() => {
-
-          this.renderComponent = true;
-        });
-    },
-  },
-
-  computed: {
 
   },
+
 
 }
 </script>

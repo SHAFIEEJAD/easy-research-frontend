@@ -59,6 +59,12 @@
               dense
           ></v-text-field>
 
+          <h2
+              class="text-center header-3-text" >
+            لم تجد ما تبحث عنه؟ قم
+            <router-link tag="a" :to="{name: 'SpecificArticleForm'}" style="color: #41c3fe;">بترجمة مقالة خارجية</router-link>
+          </h2>
+
         </v-col>
         <div
             style="height: 2px !important; min-width: 90% !important; background-color: black !important;"
@@ -355,7 +361,7 @@ h1{
 
 <script>
 
-import repository from "../api/repository";
+// import repository from "../api/repository";
 
 export default {
   name:"Home",
@@ -377,11 +383,7 @@ export default {
   methods: {
     async search(){
 
-      const {data} = await repository.search(this.searchQuery);
-      if (data){
-        this.$store.state.searchResult = data;
-        await this.$router.push({name:'ArticleSearchResult', params: { query: this.searchQuery }});
-      }
+      await this.$router.push({name:'ArticleSearchResult', params: { query: this.searchQuery }});
 
     },
 

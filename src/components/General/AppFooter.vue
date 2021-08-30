@@ -1,6 +1,6 @@
 <template>
-<v-container fluid>
-  <v-row style="min-height: 15vh; background-color: #707070">
+<v-container fluid class="footer">
+  <v-row style="min-height: 15vh; background-color: #707070; ">
     <v-col
         align-self="center"
         align="center"
@@ -134,7 +134,19 @@ export default {
 </script>
 
 <style scoped>
+html{
+  position:relative;
+  min-height: 100%;
+}
 
+.footer{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height:100px;
+  background:#ccc;
+}
 .footer-border{
   border-right: white solid 0.2em;
 }

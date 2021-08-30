@@ -4,6 +4,10 @@ import middleware from "../router/middleware";
 import Home from "../views/Home.vue";
 import ArticleSearchResult from "../views/ArticleSearchResult";
 import ArticleDetails from "../views/ArticleDetails";
+import SpecificArticleForm from "../views/SpecificArticleForm";
+import SpecificArticleResult from "../views/SpecificArticleResult";
+const DEFAULT_TITLE = 'Easy Research';
+
 
 Vue.use(VueRouter);
 
@@ -23,6 +27,18 @@ const routes = [
     path: "/article/:id",
     name: "ArticleDetails",
     component: ArticleDetails,
+    beforeEnter: middleware.user
+  },
+  {
+    path: "/form/specific/article/",
+    name: "SpecificArticleForm",
+    component: SpecificArticleForm,
+    beforeEnter: middleware.user
+  },
+  {
+    path: "/article/specific/result/",
+    name: "SpecificArticleResult",
+    component: SpecificArticleResult,
     beforeEnter: middleware.user
   },
   {
@@ -77,4 +93,10 @@ const router = new VueRouter({
 
 });
 
+router.afterEach((to, from) => {
+
+  Vue.nextTick(() => {
+    document.title = to.meta.title || DEFAULT_TITLE;
+  });
+});
 export default router;

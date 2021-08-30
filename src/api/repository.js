@@ -19,6 +19,9 @@ export default {
     search(params){
         return api.get('https://www.api.easy-research.org/current/public/api/articles/search/' + params);
     },
+    translate(params){
+        return api.post('https://www.api.easy-research.org/current/public/api/articles/translate' , params);
+    },
     getArticleDetails(params){
         return api.get('https://www.api.easy-research.org/current/public/api/articles/' + params);
     }

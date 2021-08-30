@@ -9,6 +9,7 @@ export default new Vuex.Store({
     URL:'https://www.api.easy-research.org/current/public/api/',
     searchResult:null,
     articleDetails:null,
+    translatedSpecificArticle:null,
   },
   mutations: {},
   actions: {
