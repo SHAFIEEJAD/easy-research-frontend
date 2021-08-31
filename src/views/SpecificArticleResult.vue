@@ -270,7 +270,6 @@ sr:hover d,a:hover d {
 
 <script>
 
-// let ToolTipWord = require("../components/Article/ToolTipWord.vue").default;
 
 export default {
   components:{

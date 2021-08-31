@@ -6,6 +6,8 @@ import ArticleSearchResult from "../views/ArticleSearchResult";
 import ArticleDetails from "../views/ArticleDetails";
 import SpecificArticleForm from "../views/SpecificArticleForm";
 import SpecificArticleResult from "../views/SpecificArticleResult";
+
+
 const DEFAULT_TITLE = 'Easy Research';
 
 
@@ -93,7 +95,7 @@ const router = new VueRouter({
 
 });
 
-router.afterEach((to, from) => {
+router.afterEach((to) => {
 
   Vue.nextTick(() => {
     document.title = to.meta.title || DEFAULT_TITLE;
