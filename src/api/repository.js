@@ -5,7 +5,7 @@ export default {
         return api.get(this.$store.state.URL+'articles')
     },
     createSession(){
-        return api.get('https://www.api.easy-research.org/current/public/sanctum/csrf-cookie')
+        return api.get('/sanctum/csrf-cookie')
     },
     login(params){
         return api.post('https://www.api.easy-research.org/current/public/api/login', params);

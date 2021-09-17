@@ -43,7 +43,10 @@
     <v-row no-gutters
            align="center"
            justify="space-around"
-           class="pt-0 px-10 mt-16 transparent-body " >
+           class="pt-0 px-10 mb-16 pb-15 mt-16 transparent-body " >
+
+
+
 
       <v-col v-for="item in articles" :key="item._id"
           order="last"
@@ -56,7 +59,22 @@
           md="12"
           lg="12"
       >
-          <v-card
+        <v-sheet v-if="loading"
+                 dir="ltr"
+                 style="min-width: 100%;  border-radius: 0.5rem;"
+                 color="lighten-4"
+                 class="pa-3 v-card v-sheet theme--light"
+        >
+          <v-skeleton-loader
+              style="min-width: 90%"
+
+              class="mx-auto"
+              type="article, card"
+              min-width="100"
+          ></v-skeleton-loader>
+        </v-sheet>
+
+          <v-card v-else
           >
             <v-card-text dir="ltr">
               <div>{{ item.publisher ? item.publisher : "Publisher name isn't available"  }}</div>
@@ -95,6 +113,7 @@
 
       </v-col>
 
+
     </v-row>
 
 
@@ -126,7 +145,8 @@ import repository from "../api/repository";
 export default {
   data: () => ({
     cards: 3,
-    articles: null,
+    articles: 3,
+    loading:false,
     query:null
   }),
   beforeRouteEnter (to, from, next) {
@@ -146,11 +166,13 @@ export default {
 
     async getArticles (query) {
       this.query = query;
+      this.loading = true;
 
       const {data} = await repository.search(this.query);
       if (data){
         this.articles = data;
         this.$store.state.searchResult = data;
+        this.loading = false;
       }
 
     },

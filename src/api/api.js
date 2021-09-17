@@ -2,6 +2,7 @@ import axios from "axios";
 
 let instance = axios.create({
     // withCredentials:true,
+    baseURL: 'https://www.api.easy-research.org/current/public/',
     headers: {
         "Content-type": "application/json",
         'Access-Control-Allow-Origin' : '*',

@@ -1,9 +1,22 @@
 <template >
 
-  <v-container v-if="article !== null"  dir="ltr" class="pa-0" fluid >
+  <v-sheet v-if="loading && !article"
+           max-width="90%"
+           width="85%"
+           dir="ltr"
+           style="position: absolute; left: 3rem;"
+           class="pt-15 ml-8 mt-16 transparent-body pa-3 " >
+    <v-skeleton-loader
+        class="mx-auto"
+        type="article, text@6"
+        min-width="100"
+    ></v-skeleton-loader>
+  </v-sheet>
+
+  <v-container v-else   dir="ltr" class="pa-0" fluid >
 
     <!-- Title Row -->
-    <v-row no-gutters
+    <v-row  no-gutters
            dir="ltr"
            align="center"
            justify="space-around"
@@ -115,7 +128,7 @@
     ></div>
 
     <!-- Card Row -->
-    <v-row no-gutters
+    <v-row v-if="article !== null" no-gutters
            dir="ltr"
            align="start"
            class="pt-0 px-10 mt-16 transparent-body " >
@@ -286,7 +299,7 @@ export default {
 
   },
   data: () => ({
-
+    loading:false,
     article:null,
 
   }),
@@ -306,11 +319,12 @@ export default {
   },
   methods: {
     async getArticle(id) {
+      this.loading = true;
       this.id = id;
-
       const {data} = await repository.getArticleDetails(id);
       if (data){
         this.article = data;
+        this.loading = false;
       }
 
     },

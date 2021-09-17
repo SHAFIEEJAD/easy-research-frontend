@@ -217,10 +217,10 @@
 
       <!-- Donate Row -->
       <v-row no-gutters
-             style="min-height: 75vh !important; "
+             style="min-height: 85vh !important; "
              align="center"
              justify="space-around"
-             class="pt-0" >
+             class="pt-0 mb-10" >
 
         <v-col
             align="center"
