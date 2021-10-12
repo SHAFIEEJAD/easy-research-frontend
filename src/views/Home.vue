@@ -41,7 +41,7 @@
           <h1
 
               class="text-center header-2-text" style="color: #5e36af">
-            المفردات الجديدة و صعوبات اللغة لن تشكل لك عائقا بعد اليوم في البحث العلمي و قراءة المنشورات العلمية بلغات أخرى!!
+            المفردات الجديدة و صعوبات اللغة لن تشكل لك عائقا بعد اليوم في البحث العلمي و قراءة المنشورات العلمية بلغات أخرى!
           </h1>
           <h2 class="mt-2 mb-5 text-center text--secondary" style="color: #41c3fe">
             استخدم easy research للحصول على ترجمة فورية أثناء قرائتك لأي بحث علمي
@@ -85,7 +85,7 @@
           <v-img
               class="float-lg-left float-md-left mx-auto ml-lg-10"
               width="70%"
-              src="'@/assets/01.png'">
+              :src="bg_01">
           </v-img>
 
         </v-col>
@@ -119,7 +119,7 @@
           <v-img
               class="float-lg-right float-md-right mx-auto mr-lg-10"
               width="70%"
-              src="'@/assets/02.png'">
+              :src="bg_02">
           </v-img>
 
         </v-col>
@@ -181,7 +181,7 @@
           <v-img
               class="align-center mx-auto"
               width="70%"
-              src='@/assets/03.png'>
+              :src="bg_03">
           </v-img>
 
         </v-col>
@@ -232,7 +232,7 @@
           <v-img
               class="float-lg-right float-md-right mx-auto mr-lg-10"
               width="70%"
-              src='@/assets/04.png'>
+              :src="bg_04">
           </v-img>
 
         </v-col>
@@ -368,10 +368,10 @@ export default {
   data: () => ({
     loading: false,
     selection: 1,
-    // bg_01: require('@/assets/01.png'),
-    // bg_02: require('@/assets/02.png'),
-    // bg_03: require('@/assets/03.png'),
-    // bg_04: require('@/assets/04.png'),
+    bg_01: require('@/assets/01.png'),
+    bg_02: require('@/assets/02.png'),
+    bg_03: require('@/assets/03.png'),
+    bg_04: require('@/assets/04.png'),
     bg01: require('@/assets/bg01.png'),
     bg02: require('@/assets/bg02.png'),
     patreon: require('@/assets/patreon.svg'),
