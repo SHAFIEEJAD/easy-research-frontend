@@ -18,4 +18,4 @@ deploy:
     - echo "$SSH_PRIVATE_KEY" >> ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
-    - rsync --timeout=60 -arv -P -e 'ssh -p 7822' --append-verify --stats --progress --delete dist/ u538792988@185.212.70.103:/home/u538792988/domains/easy-research.org/public_html/
+    - rsync --timeout=120 -arvP -e 'ssh -p 7822' --delete dist/ u538792988@185.212.70.103:/home/u538792988/domains/easy-research.org/public_html/
