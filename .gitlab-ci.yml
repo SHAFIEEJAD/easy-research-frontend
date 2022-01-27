@@ -22,4 +22,4 @@ deploy:
     - cat ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
-    - rsync --timeout=60 -arvP -e 'ssh -p 7822' --delete dist/ u538792988@185.212.70.103:/home/u538792988/domains/easy-research.org/public_html/
+    - rsync -arvP -e 'ssh u538792988@185.212.70.103 -p 65002' --delete dist/ /home/u538792988/domains/easy-research.org/public_html/test/
